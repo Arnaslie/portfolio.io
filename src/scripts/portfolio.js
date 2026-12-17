@@ -5,6 +5,7 @@ import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeome
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 import starData from '../data/stars.json';
 import { initReveal } from './reveal.js';
+import { initStarBirth, wrapInStar } from './starbirth.js';
 
 // ─── DOM: the book ───────────────────────────────────────────────────────────
 const track = document.getElementById('track');
@@ -60,8 +61,9 @@ let PAGE_W = visibleSizeAt(0).w;
 // its art panel. `z` = depth (parallax).
 const actors = [];
 function addActor(object, { size, z = 0 }) {
-  scene.add(object);
-  actors.push({ object, size, z });
+  const star = wrapInStar(object, size);
+  scene.add(star.pivot);
+  actors.push({ ...star, size, z });
   return object;
 }
 
@@ -135,7 +137,7 @@ function layoutActors() {
 
   actors.forEach((actor, i) => {
     const art = pages[i]?.querySelector('[data-art]');
-    if (!art) { actor.object.visible = false; return; }
+    if (!art) { actor.pivot.visible = false; return; }
 
     const cx = art.offsetLeft + art.offsetWidth / 2;
     const cy = art.offsetTop + art.offsetHeight / 2;
@@ -148,11 +150,11 @@ function layoutActors() {
     // mesh's own depth. Mid-turn, deeper meshes drift a bit vs. the panel —
     // that's the parallax — and land exactly back in the window at rest.
     const pageX = -i * PAGE_W;
-    actor.object.position.set(pageX + ndcX * view.w / 2, ndcY * view.h / 2, actor.z);
+    actor.pivot.position.set(pageX + ndcX * view.w / 2, ndcY * view.h / 2, actor.z);
 
     // Fit: mesh diameter ≈ 55% of the panel's shorter side, in world units.
     const panelWorld = Math.min(art.offsetWidth / vw * view.w, art.offsetHeight / vh * view.h);
-    actor.object.scale.setScalar((panelWorld * 0.55) / actor.size);
+    actor.pivot.scale.setScalar((panelWorld * 0.55) / actor.size);
   });
 }
 
@@ -306,6 +308,7 @@ const lenis = new Lenis({
 const progress = () => (lenis.limit > 0 ? lenis.scroll / lenis.limit : 0);
 const pageStep = () => lenis.limit / LAST;           // scroll px per page-turn
 const refreshReveal = initReveal({ lenis, pages, pageStep });
+initStarBirth({ actors, pageStep });
 
 // ─── Continuous glide that settles onto the nearest page ────────────────────
 // No hard snapping: Lenis glides freely. Once input stops (no scroll event
