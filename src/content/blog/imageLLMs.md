@@ -1,7 +1,7 @@
 ---
 title: "Image LLMs vs Text LLMs"
 date: 2026-12-16
-description: "How images can pack in more per token than text, and what makes a multimodal LLM different."
+description: ""
 tags: [LLMs, Image, Text]
 ---
 
