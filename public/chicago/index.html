@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Chicago by night, from a helicopter</title>
+    <meta name="description" content="Fly a five-minute loop through downtown Chicago at night, over the river, past Willis Tower and between the walls of LaSalle Street." />
+    <meta name="theme-color" content="#07090f" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Crect x='-10' y='-10' width='20' height='20' fill='%2307090f'/%3E%3Cpath fill='%23e4002b' d='M0-9 1.9-3.3 7.8-4.5 3.8 0 7.8 4.5 1.9 3.3 0 9-1.9 3.3-7.8 4.5-3.8 0-7.8-4.5-1.9-3.3z'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-CP1xecGu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CkXLapwT.css">
+  </head>
+  <body data-mode="loading">
+    <canvas id="view" tabindex="0" aria-label="A night flight through downtown Chicago. Drag to look around."></canvas>
+    <div id="names" aria-hidden="true"></div>
+    <div id="cut" aria-hidden="true"></div>
+    <main>
+      <section class="intro" id="intro">
+        <h1 class="hidden">Chicago</h1>
+        <p id="pitch">A five-minute helicopter loop through downtown, at night.</p>
+        <button id="go" class="go" disabled>Loading the city</button>
+      </section>
+      <section class="place" aria-live="polite"><h2 id="place"></h2><p id="fact"></p></section>
+    </main>
+    <button id="home" class="home">Chicago</button>
+    <div class="switches">
+      <button id="names-on" aria-pressed="true">Names</button>
+      <button id="sound" aria-pressed="false">Sound</button>
+      <button id="hover" aria-pressed="false">Hover</button>
+    </div>
+    <nav class="route" aria-label="Stops on the route"><ol id="stops"></ol></nav>
+    <svg id="map" class="map" aria-hidden="true"></svg>
+    <p class="credit" id="credit">Buildings, streets and shoreline © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+    <p class="tip" id="tip"></p>
+  </body>
+</html>

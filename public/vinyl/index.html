@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Runout Records</title>
+  <meta name="description" content="A record shop where you can put anything in the crate on the turntable before you buy it." />
+  <meta name="theme-color" content="#dfe3de" />
+  <script type="module" crossorigin src="./assets/index-hqj1PG9O.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BjU2aFTC.css">
+</head>
+<body>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <header>
+    <h1>Runout</h1>
+    <button id="bag" class="text" type="button">Bag (<span id="count">0</span>)</button>
+  </header>
+  <main>
+    <section id="browse" aria-label="The crate">
+      <div aria-live="polite">
+        <h2 id="b-title"></h2>
+        <p id="b-artist" class="artist"></p>
+        <p id="b-note"></p>
+      </div>
+      <div class="row">
+        <button id="play" class="main" type="button">Play it</button>
+        <button id="add" type="button"></button>
+      </div>
+      <div class="row flip">
+        <button id="prev" type="button" aria-label="Previous record">←</button>
+        <button id="next" type="button" aria-label="Next record">→</button>
+      </div>
+    </section>
+    <section id="deck" aria-label="The turntable" inert>
+      <h2 id="d-title"></h2>
+      <p id="d-artist" class="artist"></p>
+      <ol id="tracks"></ol>
+      <div class="row">
+        <button id="pause" class="main" type="button">Pause</button>
+        <button id="back" type="button">Back to the crate</button>
+      </div>
+      <p id="hint" role="status">Grab the record to scratch it.</p>
+    </section>
+  </main>
+  <button id="mini" class="main" type="button" hidden></button>
+  <dialog id="sheet" aria-labelledby="sheet-h">
+    <h2 id="sheet-h">Your bag</h2>
+    <ul id="items"></ul>
+    <p id="total"></p>
+    <form method="dialog"><button class="main">Keep digging</button></form>
+  </dialog>
+</body>
+</html>
