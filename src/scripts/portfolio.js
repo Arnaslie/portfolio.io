@@ -5,6 +5,7 @@ import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeome
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 import starData from '../data/stars.json';
 import { initReveal } from './reveal.js';
+import { createShootingStar } from './shootingstar.js';
 import { initStarBirth, wrapInStar } from './starbirth.js';
 
 // ─── DOM: the book ───────────────────────────────────────────────────────────
@@ -62,8 +63,9 @@ let PAGE_W = visibleSizeAt(0).w;
 const actors = [];
 function addActor(object, { size, z = 0 }) {
   const star = wrapInStar(object, size);
-  scene.add(star.pivot);
-  actors.push({ ...star, size, z });
+  const shootingStar = createShootingStar(star.color, actors.length);
+  scene.add(star.pivot, shootingStar.mesh);
+  actors.push({ ...star, shootingStar, size, z });
   return object;
 }
 
@@ -155,6 +157,14 @@ function layoutActors() {
     // Fit: mesh diameter ≈ 55% of the panel's shorter side, in world units.
     const panelWorld = Math.min(art.offsetWidth / vw * view.w, art.offsetHeight / vh * view.h);
     actor.pivot.scale.setScalar((panelWorld * 0.55) / actor.size);
+
+    // The shooting star spans the same panel, measured at its own depth.
+    const starZ = actor.z - actor.shootingStar.depth;
+    const far = visibleSizeAt(starZ);
+    actor.shootingStar.layout(
+      pageX + ndcX * far.w / 2, ndcY * far.h / 2, starZ,
+      art.offsetWidth / vw * far.w, art.offsetHeight / vh * far.h
+    );
   });
 }
 

@@ -61,13 +61,13 @@ export function wrapInStar(object, size) {
 
   // heat 1 = white-hot, 0 = the shape's own colour
   const setHeat = (heat) => mats.forEach((m, i) => m.color.copy(colors[i]).lerp(WHITE, heat));
-  return { pivot, birth, star, setHeat };
+  return { pivot, birth, star, setHeat, color: colors[0] };
 }
 
 export function initStarBirth({ actors, pageStep }) {
   const mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    actors.forEach(({ birth, star, setHeat }, i) => {
+    actors.forEach(({ birth, star, setHeat, shootingStar }, i) => {
       const alpha = star.material.uniforms.uAlpha;
       const heat = { value: 1 };
       const tl = gsap.timeline({ paused: true });
@@ -85,15 +85,23 @@ export function initStarBirth({ actors, pageStep }) {
         .fromTo(heat, { value: 1 }, { value: 0, duration: 1.2, ease: 'power2.out', onUpdate: () => setHeat(heat.value) }, 'burst');
       setHeat(1);
 
+      // Once the flare has faded and the shape stands, a shooting star crosses
+      // behind it. LESSON: leaving a page plays `tl` backwards. A star inside
+      // `tl` would fly in reverse and hold up the shape's exit, so `tl` only
+      // launches it, and only on the way forwards.
+      const flight = shootingStar.createFlight();
+      tl.call(() => { if (!tl.reversed()) flight.restart(); }, null, 'burst+=1.25');
+
       createPageTrigger(tl, i, pageStep);
     });
 
     // Reduced motion switched on mid-visit: leave every shape fully formed.
-    return () => actors.forEach(({ birth, star, setHeat }) => {
+    return () => actors.forEach(({ birth, star, setHeat, shootingStar }) => {
       birth.scale.setScalar(1);
       birth.rotation.y = 0;
       star.material.uniforms.uAlpha.value = 0;
       setHeat(0);
+      shootingStar.mesh.visible = false;
     });
   });
 }
